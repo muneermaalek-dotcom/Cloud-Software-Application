@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>واجهة المرشد / المدير | نظام مشاكل الطلاب</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page">
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <img src="assets/bc-mark.svg" alt="BC">
+          <div>
+            <small>Buraydah Colleges</small>
+            <h1>لوحة المرشد / المدير</h1>
+          </div>
+        </div>
+        <p>هذه الواجهة تعرض جميع مشاكل الطلاب الواردة من الواجهة الطلابية، مع إمكانية تحديث الحالة إلى: جديد، قيد المعالجة، تم الحل، أو مرفوض.</p>
+        <nav class="nav-links">
+          <a href="index.html">واجهة الطالب</a>
+          <a href="admin.html" class="active">واجهة المرشد / المدير</a>
+          <a href="stats.html">الإحصائيات</a>
+        </nav>
+        <ul class="side-list">
+          <li>تحديث الحالة مباشرة من الجدول</li>
+          <li>بحث وتصفية حسب النوع والحالة</li>
+          <li>متابعة عدد المحلول وغير المحلول</li>
+        </ul>
+      </aside>
+
+      <main class="content">
+        <section class="panel">
+          <div class="header">
+            <div>
+              <span class="badge">Admin Interface</span>
+              <h2>إدارة طلبات الطلاب</h2>
+              <p>الطلبات التي يرسلها الطلاب ستظهر هنا مباشرة، ويمكن تعديل الحالة فورًا.</p>
+            </div>
+            <div class="mode-box" data-storage-mode>جاري الاتصال...</div>
+          </div>
+
+          <div class="metrics">
+            <div class="metric"><small>إجمالي الطلبات</small><strong id="totalCount">0</strong></div>
+            <div class="metric"><small>المحلولة</small><strong id="solvedCount">0</strong></div>
+            <div class="metric"><small>غير المحلولة</small><strong id="pendingCount">0</strong></div>
+            <div class="metric"><small>المرفوضة</small><strong id="rejectedCount">0</strong></div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="toolbar">
+            <div class="filters">
+              <input id="searchInput" type="search" placeholder="بحث بالرقم الجامعي أو النوع أو الوصف">
+              <select id="statusFilter">
+                <option value="">كل الحالات</option>
+                <option value="جديد">جديد</option>
+                <option value="قيد المعالجة">قيد المعالجة</option>
+                <option value="تم الحل">تم الحل</option>
+                <option value="مرفوض">مرفوض</option>
+              </select>
+              <select id="typeFilter">
+                <option value="">كل الأنواع</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>الرقم المرجعي</th>
+                  <th>الطالب</th>
+                  <th>نوع المشكلة</th>
+                  <th>الوصف</th>
+                  <th>الحالة</th>
+                  <th>تاريخ الإرسال</th>
+                  <th>إجراء</th>
+                </tr>
+              </thead>
+              <tbody id="issuesBody"></tbody>
+            </table>
+            <div id="emptyBox" class="empty" style="display:none;">لا توجد طلبات مطابقة حاليًا.</div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="firebase-init.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

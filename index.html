@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>واجهة الطالب | نظام مشاكل الطلاب</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page">
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <img src="assets/bc-mark.svg" alt="BC">
+          <div>
+            <small>Buraydah Colleges</small>
+            <h1>نظام متابعة مشاكل الطلاب</h1>
+          </div>
+        </div>
+        <p>واجهة الطالب لإرسال المشكلة مباشرة إلى المرشد الطلابي أو الجهة المختصة، مع متابعة الحل من الواجهة الإدارية.</p>
+        <nav class="nav-links">
+          <a href="index.html" class="active">واجهة الطالب</a>
+          <a href="admin.html">واجهة المرشد / المدير</a>
+          <a href="stats.html">الإحصائيات</a>
+        </nav>
+        <ul class="side-list">
+          <li>مشاكل البريد الإلكتروني الجامعي</li>
+          <li>مشاكل الرقم الجامعي</li>
+          <li>مشاكل البلاك بورد</li>
+          <li>مشاكل البوابة الطلابية</li>
+          <li>مشاكل التسجيل الأكاديمي</li>
+        </ul>
+      </aside>
+
+      <main class="content">
+        <section class="panel">
+          <div class="header">
+            <div>
+              <span class="badge">Student Interface</span>
+              <h2>تسجيل مشكلة جديدة</h2>
+              <p>اختاري نوع المشكلة ثم اكتبي رقمك الجامعي ووصفًا مختصرًا، وسيتم تحويلها مباشرة للجهة المناسبة.</p>
+            </div>
+            <div class="mode-box" data-storage-mode>جاري الاتصال...</div>
+          </div>
+
+          <form id="studentForm" class="form-grid">
+            <div class="field">
+              <label for="studentId">الرقم الجامعي</label>
+              <input id="studentId" type="text" maxlength="12" placeholder="مثال: 431000553" required>
+            </div>
+            <div class="field">
+              <label for="studentName">اسم الطالب / الطالبة</label>
+              <input id="studentName" type="text" placeholder="اختياري">
+            </div>
+
+            <div class="field full">
+              <label>نوع المشكلة</label>
+              <input type="hidden" id="issueType">
+              <div class="issue-grid">
+                <div class="issue-card" data-value="مشكلة البريد الإلكتروني الجامعي">مشكلة البريد الإلكتروني الجامعي</div>
+                <div class="issue-card" data-value="مشكلة الرقم الجامعي">مشكلة الرقم الجامعي</div>
+                <div class="issue-card" data-value="مشكلة البلاك بورد">مشكلة البلاك بورد</div>
+                <div class="issue-card" data-value="مشكلة البوابة الطلابية">مشكلة البوابة الطلابية</div>
+                <div class="issue-card" data-value="مشكلة التسجيل الأكاديمي">مشكلة التسجيل الأكاديمي</div>
+                <div class="issue-card" data-value="مشكلة أخرى">مشكلة أخرى</div>
+              </div>
+            </div>
+
+            <div class="field full">
+              <label for="details">وصف المشكلة</label>
+              <textarea id="details" placeholder="اكتبي المشكلة هنا بشكل واضح..."></textarea>
+            </div>
+
+            <div class="field">
+              <label for="priority">درجة الأولوية</label>
+              <select id="priority">
+                <option value="عادية">عادية</option>
+                <option value="عاجلة">عاجلة</option>
+                <option value="منخفضة">منخفضة</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label>الجهة المحول إليها</label>
+              <div id="routeBox" class="preview">تظهر تلقائيًا بعد اختيار نوع المشكلة</div>
+            </div>
+
+            <div class="field full">
+              <div class="actions">
+                <button type="submit" class="btn-primary">إرسال المشكلة</button>
+                <button type="reset" class="btn-light">إعادة تعيين</button>
+              </div>
+            </div>
+          </form>
+        </section>
+
+        <section id="result" class="status-note info">
+          <strong>معلومة</strong><br>
+          النظام جاهز. بعد الإرسال سيظهر الطلب في واجهة المرشد / المدير مباشرة.
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="firebase-init.js"></script>
+  <script src="student.js"></script>
+</body>
+</html>
